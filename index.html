@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picante</title>
+  <style>
+    /* Reset default styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f0f2f5;
+      color: #333;
+    }
+
+    /* Sidebar styling */
+    .sidebar {
+      width: 220px;
+      background-color: #1f1f1f;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #fff;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .sidebar button {
+      background: none;
+      border: none;
+      color: #ccc;
+      padding: 15px 20px;
+      margin: 5px 0;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar button:hover {
+      background-color: #333;
+      color: #fff;
+    }
+
+    .sidebar button.active {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+
+    /* Main content styling */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #1f1f1f;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Picante</h2>
+    <button class="tab-btn active" data-target="about">About Us</button>
+    <button class="tab-btn" data-target="team">Our Team</button>
+    <button class="tab-btn" data-target="games">Games</button>
+    <button class="tab-btn" data-target="moderators">Moderators</button>
+    <button class="tab-btn" data-target="administrators">Administrators</button>
+    <button class="tab-btn" data-target="statistics">Game Statistics</button>
+  </div>
+
+  <div class="main-content">
+    <div id="about" class="section active">
+      <h1>About Us</h1>
+      <p>Welcome to our website! We are dedicated to creating amazing games and providing top-notch support for our community.</p>
+    </div>
+
+    <div id="team" class="section">
+      <h1>Our Team</h1>
+      <p>Meet our talented team of developers, designers, and moderators who make everything possible.</p>
+    </div>
+
+    <div id="games" class="section">
+      <h1>Games</h1>
+      <p>Check out our latest games and projects. We create engaging experiences for players of all ages.</p>
+    </div>
+
+    <div id="moderators" class="section">
+      <h1>Moderators</h1>
+      <p>Our moderators ensure a safe and friendly environment for all users.</p>
+    </div>
+
+    <div id="administrators" class="section">
+      <h1>Administrators</h1>
+      <p>The administrators manage the overall platform, keeping everything running smoothly.</p>
+    </div>
+
+    <div id="statistics" class="section">
+      <h1>Game Statistics</h1>
+      <p>View detailed statistics of our games, player activity, and leaderboard rankings.</p>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Show the corresponding section
+        const target = btn.dataset.target;
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
